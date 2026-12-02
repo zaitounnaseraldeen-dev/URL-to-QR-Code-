@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>URL to QR Code</title>
+<style>
+  body { font-family: Arial, sans-serif; background:#0f172a; color:#fff; display:flex; justify-content:center; align-items:center; height:100vh; margin:0; }
+  .container { background:#071028; padding:30px; border-radius:12px; text-align:center; width:90%; max-width:400px; }
+  input { width:100%; padding:10px; border-radius:8px; border:none; margin-bottom:15px; background:#1e293b; color:#fff; font-size:16px; }
+  button { padding:10px 15px; border:none; border-radius:8px; margin:5px; background:#1e293b; color:#fff; cursor:pointer; font-size:16px; }
+  canvas { margin-top:15px; border:2px solid #0f172a; border-radius:8px; }
+</style>
+</head>
+<body>
+<div class="container">
+  <h2>URL to QR Code</h2>
+  <input type="text" id="urlInput" placeholder="Enter URL here...">
+  <div>
+    <button id="generateBtn">Generate QR Code</button>
+    <button id="downloadBtn">Download QR Code</button>
+  </div>
+  <canvas id="qrcode"></canvas>
+</div>
+<script src="https://cdn.jsdelivr.net/npm/qrcode/build/qrcode.min.js"></script>
+<script>
+const urlInput = document.getElementById('urlInput');
+const generateBtn = document.getElementById('generateBtn');
+const downloadBtn = document.getElementById('downloadBtn');
+const canvas = document.getElementById('qrcode');
+
+generateBtn.addEventListener('click',()=>{
+    const url = urlInput.value.trim();
+    if(!url) return;
+    QRCode.toCanvas(canvas, url, { width: 250 }, function (error) {
+      if (error) console.error(error);
+    });
+});
+
+downloadBtn.addEventListener('click',()=>{
+    const link = document.createElement('a');
+    link.href = canvas.toDataURL('image/png');
+    link.download = 'qrcode.png';
+    document.body.appendChild(link);
+    link.click();
+    document.body.removeChild(link);
+});
+</script>
+</body>
+</html>
